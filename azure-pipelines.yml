@@ -14,8 +14,8 @@ pool:
   vmImage: 'windows-latest'
 
 variables:
-  buildConfiguration: 'Release'
-  solution: 'CarSimulatorApp.sln'
+  buildConfiguration: Release
+  solution: CarSimulatorApp.sln
 
 stages:
   - stage: Build
@@ -30,10 +30,10 @@ stages:
               version: '6.0.x'
             displayName: 'Install .NET 6 SDK'
 
-          - script: dotnet restore '$(solution)'
+          - script: dotnet restore $(solution)
             displayName: 'Restoring NuGet packages.'
           
-          - script: dotnet build '$(solution)' --configuration $(buildConfiguration)
+          - script: dotnet build $(solution) --configuration $(buildConfiguration)
             displayName: 'Building solution in Release mode.'
 
   - stage: Test
@@ -49,7 +49,7 @@ stages:
             version: '6.0.x'
           displayName: 'Install .NET 6 SDK'
 
-        - script: dotnet test '$(solution)' --configuration $(buildConfiguration) --no-build --verbosity normal
+        - script: dotnet test $(solution) --configuration $(buildConfiguration) --no-build --verbosity normal
           displayName: 'Running all tests.'
 
   - stage: Publish
@@ -64,8 +64,8 @@ stages:
 
           - task: PublishPipelineArtifact@1
             inputs:
-              targetPath: '$(Build.ArtifactStagingDirectory)'
-              artifact: '$(Build.BuildId)-drop'
+              targetPath: $(Build.ArtifactStagingDirectory)
+              artifact: $(Build.BuildId)-drop
             displayName: 'Uploading pipeline artifact.'
 
 
