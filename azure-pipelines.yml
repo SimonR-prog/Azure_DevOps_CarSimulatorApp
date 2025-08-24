@@ -1,19 +1,73 @@
-# Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
-
 trigger:
-- master
+  branches:
+    include:
+      - develop
+      - master
+
+pr:
+  branches:
+    include:
+      - develop
+      - master
 
 pool:
-  vmImage: ubuntu-latest
+  vmImage: 'windows-latest'
 
-steps:
-- script: echo Hello, world!
-  displayName: 'Run a one-line script'
+variables:
+  buildConfiguration: 'Release'
+  solution: 'CarSimulatorApp.sln'
 
-- script: |
-    echo Add other tasks to build, test, and deploy your project.
-    echo See https://aka.ms/yaml
-  displayName: 'Run a multi-line script'
+stages:
+  - stage: Build
+    displayName: 'Build Stage'
+    jobs:
+      - job: BuildJob
+        displayName: 'Building car simulator app solution.'
+        steps:
+          - task: UseDotNet@2
+            inputs:
+              packageType: 'sdk'
+              version: '6.0.x'
+            displayName: 'Install .NET 6 SDK'
+
+          - script: dotnet restore '$(solution)'
+            displayName: 'Restoring NuGet packages.'
+          
+          - script: dotnet build '$(solution)' --configuration $(buildConfiguration)
+            displayName: 'Building solution in Release mode.'
+
+  - stage: Test
+    displayName: 'Testing Stage'
+    dependsOn: Build
+    jobs:
+    - job: TestJob
+      displayName: 'Running tests.'
+      steps:
+        - task: UseDotNet@2
+          inputs:
+            packageType: 'sdk'
+            version: '6.0.x'
+          displayName: 'Install .NET 6 SDK'
+
+        - script: dotnet test '$(solution)' --configuration $(buildConfiguration) --no-build --verbosity normal
+          displayName: 'Running all tests.'
+
+  - stage: Publish
+    displayName: 'Publishing Stage'
+    dependsOn: Test
+    jobs:
+      - job: PublishJob
+        displayName: 'Publishing artifacts.'
+        steps:
+          - script: dotnet publish CarSimulatorApp.Web/CarSimulatorApp.Web.csproj --configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)
+            displayName: 'Publishing web app to staging directory.'
+
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: '$(Build.ArtifactStagingDirectory)'
+              artifact: '$(Build.BuildId)-drop'
+            displayName: 'Uploading pipeline artifact.'
+
+
+
+
