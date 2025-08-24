@@ -26,8 +26,8 @@ stages:
         steps:
           - task: UseDotNet@2
             inputs:
-              packageType: 'sdk'
-              version: '6.0.x'
+              packageType: sdk
+              version: 6.0.x
             displayName: 'Install .NET 6 SDK'
 
           - script: dotnet restore $(solution)
@@ -40,17 +40,17 @@ stages:
     displayName: 'Testing Stage'
     dependsOn: Build
     jobs:
-    - job: TestJob
-      displayName: 'Running tests.'
-      steps:
-        - task: UseDotNet@2
-          inputs:
-            packageType: 'sdk'
-            version: '6.0.x'
-          displayName: 'Install .NET 6 SDK'
+      - job: TestJob
+        displayName: 'Running tests.'
+        steps:
+          - task: UseDotNet@2
+            inputs:
+              packageType: sdk
+              version: 6.0.x
+            displayName: 'Install .NET 6 SDK'
 
-        - script: dotnet test $(solution) --configuration $(buildConfiguration) --no-build --verbosity normal
-          displayName: 'Running all tests.'
+          - script: dotnet test $(solution) --configuration $(buildConfiguration) --no-build --verbosity normal
+            displayName: 'Running all tests.'
 
   - stage: Publish
     displayName: 'Publishing Stage'
@@ -59,7 +59,7 @@ stages:
       - job: PublishJob
         displayName: 'Publishing artifacts.'
         steps:
-          - script: dotnet publish CarSimulatorApp.Web/CarSimulatorApp.Web.csproj --configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)
+          - script: dotnet publish CarSimulator.Server/CarSimulator.Server.csproj --configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)
             displayName: 'Publishing web app to staging directory.'
 
           - task: PublishPipelineArtifact@1
@@ -67,7 +67,3 @@ stages:
               targetPath: $(Build.ArtifactStagingDirectory)
               artifact: $(Build.BuildId)-drop
             displayName: 'Uploading pipeline artifact.'
-
-
-
-
