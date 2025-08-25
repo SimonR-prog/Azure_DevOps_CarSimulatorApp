@@ -29,12 +29,20 @@ stages:
               packageType: sdk
               version: 6.0.x
             displayName: 'Install .NET 6 SDK'
+          - task: UseDotNet@2
+            inputs:
+              packageType: 'sdk'
+              version: '9.0.x'
+            displayName: 'Install .NET 9 SDK'
 
           - script: dotnet restore $(solution)
             displayName: 'Restoring NuGet packages.'
           
           - script: dotnet build $(solution) --configuration $(buildConfiguration)
             displayName: 'Building solution in Release mode.'
+
+
+
 
   - stage: Test
     displayName: 'Testing Stage'
@@ -48,9 +56,16 @@ stages:
               packageType: sdk
               version: 6.0.x
             displayName: 'Install .NET 6 SDK'
+          - task: UseDotNet@2
+            inputs:
+              packageType: 'sdk'
+              version: '9.0.x'
+            displayName: 'Install .NET 9 SDK'
 
           - script: dotnet test $(solution) --configuration $(buildConfiguration) --no-build --verbosity normal
             displayName: 'Running all tests.'
+
+
 
   - stage: Publish
     displayName: 'Publishing Stage'
