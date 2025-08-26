@@ -16,6 +16,7 @@ pool:
 variables:
   buildConfiguration: Release
   solution: CarSimulatorApp.sln
+  webProject: CarSimulator.Server/CarSimulator.Server.csproj
 
 stages:
   - stage: Build
@@ -29,20 +30,18 @@ stages:
               packageType: sdk
               version: 6.0.x
             displayName: 'Install .NET 6 SDK'
+
           - task: UseDotNet@2
             inputs:
-              packageType: 'sdk'
-              version: '9.0.x'
+              packageType: sdk
+              version: 9.0.x
             displayName: 'Install .NET 9 SDK'
 
           - script: dotnet restore $(solution)
             displayName: 'Restoring NuGet packages.'
           
-          - script: dotnet build $(solution) --configuration $(buildConfiguration)
+          - script: dotnet build $(solution) --configuration $(buildConfiguration) --no-restore
             displayName: 'Building solution in Release mode.'
-
-
-
 
   - stage: Test
     displayName: 'Testing Stage'
@@ -56,16 +55,15 @@ stages:
               packageType: sdk
               version: 6.0.x
             displayName: 'Install .NET 6 SDK'
+
           - task: UseDotNet@2
             inputs:
-              packageType: 'sdk'
-              version: '9.0.x'
+              packageType: sdk
+              version: 9.0.x
             displayName: 'Install .NET 9 SDK'
 
           - script: dotnet test $(solution) --configuration $(buildConfiguration) --no-build --verbosity normal
             displayName: 'Running all tests.'
-
-
 
   - stage: Publish
     displayName: 'Publishing Stage'
@@ -74,11 +72,44 @@ stages:
       - job: PublishJob
         displayName: 'Publishing artifacts.'
         steps:
-          - script: dotnet publish CarSimulator.Server/CarSimulator.Server.csproj --configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)
+          - script: dotnet publish $(webProject) --configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)/publish_output
             displayName: 'Publishing web app to staging directory.'
+
+          - task: ArchiveFiles@2
+            inputs:
+              rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/publish_output'
+              includeRootFolder: false
+              archiveType: 'zip'
+              archiveFile: '$(Build.ArtifactStagingDirectory)/car-sim.zip'
+              replaceExistingArchive: true
+            displayName: 'Create deployment zip'
 
           - task: PublishPipelineArtifact@1
             inputs:
-              targetPath: $(Build.ArtifactStagingDirectory)
-              artifact: $(Build.BuildId)-drop
+              targetPath: '$(Build.ArtifactStagingDirectory)/car-sim.zip'
+              artifact: 'drop'
             displayName: 'Uploading pipeline artifact.'
+
+  - stage: Deploy
+    displayName: 'Deploying Stage'
+    dependsOn: Publish
+    jobs:
+      - deployment: DeployJob
+        environment: 'Production'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    artifact: 'drop'
+                    path: '$(Pipeline.Workspace)/drop'
+                  displayName: 'Download published artifact'
+
+                - task: AzureWebApp@1
+                  inputs:
+                    azureSubscription: 'DevOpsWebsite'
+                    appName: 'carsim'
+                    appType: 'webApp'
+                    package: '$(Pipeline.Workspace)/drop/car-sim.zip'
+                  displayName: 'Deploying car simulator to web app.'
