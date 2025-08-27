@@ -15,6 +15,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\APIServiceLibrary\APIServiceLibrary.csproj" />
+    <ProjectReference Include="..\CarSimulator.Server\CarSimulator.Server.csproj" />
+    <ProjectReference Include="..\DataLogicLibrary\DataLogicLibrary.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
 
