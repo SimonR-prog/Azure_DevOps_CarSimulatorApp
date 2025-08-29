@@ -2,7 +2,6 @@
 using DataLogicLibrary.DTO;
 using DataLogicLibrary.Infrastructure.Enums;
 using DataLogicLibrary.Services;
-using System.Security.Cryptography.X509Certificates;
 using static DataLogicLibrary.Services.SimulationLogicService;
 
 namespace Car_Simulator_Tests.DataLogic_Service_Tests;
@@ -55,11 +54,31 @@ public class SimulationLogicServiceTests
         //Act 
         var result = _sut.PerformAction(userInput, status);
 
+        //Assert
+        Assert.Equal(expectedDirection, result.CardinalDirection);
+    }
+
+    //EAST
+
+    [Fact]
+    public void East_Forward_ShouldReturnSameDirection()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.East,
+            MovementAction = MovementAction.Forward,
+            EnergyValue = 20,
+            GasValue = 20
+        };
+        var userInput = 3;
+        var expectedDirection = CardinalDirection.East;
+
+        //Act 
+        var result = _sut.PerformAction(userInput, status);
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
-
-
     }
 
 }
