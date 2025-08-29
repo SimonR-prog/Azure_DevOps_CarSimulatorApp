@@ -58,6 +58,7 @@ public class SimulationLogicServiceTests
         Assert.Equal(expectedDirection, result.CardinalDirection);
     }
 
+
     //EAST
 
     [Fact]
@@ -80,6 +81,31 @@ public class SimulationLogicServiceTests
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
     }
+
+
+    //South
+
+    [Fact]
+    public void South_Forward_ShouldReturnSameDirection()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.South,
+            MovementAction = MovementAction.Forward,
+            EnergyValue = 20,
+            GasValue = 20
+        };
+        var userInput = 3;
+        var expectedDirection = CardinalDirection.South;
+
+        //Act 
+        var result = _sut.PerformAction(userInput, status);
+
+        //Assert
+        Assert.Equal(expectedDirection, result.CardinalDirection);
+    }
+
 
     //WEST
 
@@ -104,6 +130,6 @@ public class SimulationLogicServiceTests
         Assert.Equal(expectedDirection, result.CardinalDirection);
     }
 
-
+    
 }
 
