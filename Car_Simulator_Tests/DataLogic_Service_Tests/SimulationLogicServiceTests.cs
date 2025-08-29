@@ -36,11 +36,31 @@ public class SimulationLogicServiceTests
     }
 
 
+    //NORTH
 
-    
+    [Fact]
+    public void North_Forward_ShouldReturnSameDirection()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.North,
+            MovementAction = MovementAction.Forward,
+            EnergyValue = 20,
+            GasValue = 20
+        };
+        var userInput = 3;
+        var expectedDirection = CardinalDirection.North;
+
+        //Act 
+        var result = _sut.PerformAction(userInput, status);
 
 
+        //Assert
+        Assert.Equal(expectedDirection, result.CardinalDirection);
 
+
+    }
 
 }
 
