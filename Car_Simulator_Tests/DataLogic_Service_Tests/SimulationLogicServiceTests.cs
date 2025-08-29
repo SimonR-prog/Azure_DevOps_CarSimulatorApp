@@ -38,7 +38,7 @@ public class SimulationLogicServiceTests
     //NORTH
 
     [Fact]
-    public void North_Forward_ShouldReturnSameDirection()
+    public void North_Forward_ShouldReturn_SameDirection()
     {
         //Arrange 
         var status = new StatusDTO
@@ -58,11 +58,32 @@ public class SimulationLogicServiceTests
         Assert.Equal(expectedDirection, result.CardinalDirection);
     }
 
+    [Fact]
+    public void North_Left_ShouldReturn_West()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.North,
+            MovementAction = MovementAction.Left,
+            EnergyValue = 20,
+            GasValue = 20
+        };
+        var userInput = 1;
+        var expectedDirection = CardinalDirection.West;
+
+        //Act 
+        var result = _sut.PerformAction(userInput, status);
+
+        //Assert
+        Assert.Equal(expectedDirection, result.CardinalDirection);
+    }
+
 
     //EAST
 
     [Fact]
-    public void East_Forward_ShouldReturnSameDirection()
+    public void East_Forward_ShouldReturn_SameDirection()
     {
         //Arrange 
         var status = new StatusDTO
@@ -82,11 +103,32 @@ public class SimulationLogicServiceTests
         Assert.Equal(expectedDirection, result.CardinalDirection);
     }
 
+    [Fact]
+    public void East_Left_ShouldReturn_North()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.East,
+            MovementAction = MovementAction.Left,
+            EnergyValue = 20,
+            GasValue = 20
+        };
+        var userInput = 1;
+        var expectedDirection = CardinalDirection.North;
+
+        //Act 
+        var result = _sut.PerformAction(userInput, status);
+
+        //Assert
+        Assert.Equal(expectedDirection, result.CardinalDirection);
+    }
+
 
     //South
 
     [Fact]
-    public void South_Forward_ShouldReturnSameDirection()
+    public void South_Forward_ShouldReturn_SameDirection()
     {
         //Arrange 
         var status = new StatusDTO
@@ -106,11 +148,31 @@ public class SimulationLogicServiceTests
         Assert.Equal(expectedDirection, result.CardinalDirection);
     }
 
+    [Fact]
+    public void South_Left_ShouldReturn_East()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.South,
+            MovementAction = MovementAction.Left,
+            EnergyValue = 20,
+            GasValue = 20
+        };
+        var userInput = 1;
+        var expectedDirection = CardinalDirection.East;
+
+        //Act 
+        var result = _sut.PerformAction(userInput, status);
+
+        //Assert
+        Assert.Equal(expectedDirection, result.CardinalDirection);
+    }
 
     //WEST
 
     [Fact]
-    public void West_Forward_ShouldReturnSameDirection()
+    public void West_Forward_ShouldReturn_SameDirection()
     {
         //Arrange 
         var status = new StatusDTO
@@ -130,6 +192,26 @@ public class SimulationLogicServiceTests
         Assert.Equal(expectedDirection, result.CardinalDirection);
     }
 
-    
+    [Fact]
+    public void West_Left_ShouldReturn_South()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.West,
+            MovementAction = MovementAction.Left,
+            EnergyValue = 20,
+            GasValue = 20
+        };
+        var userInput = 1;
+        var expectedDirection = CardinalDirection.South;
+
+        //Act 
+        var result = _sut.PerformAction(userInput, status);
+
+        //Assert
+        Assert.Equal(expectedDirection, result.CardinalDirection);
+    }
+
 }
 
