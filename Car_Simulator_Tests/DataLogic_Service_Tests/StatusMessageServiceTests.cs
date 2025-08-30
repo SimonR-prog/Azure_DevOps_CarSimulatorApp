@@ -1,0 +1,260 @@
+﻿using DataLogicLibrary.Infrastructure.Enums;
+using DataLogicLibrary.Services;
+
+namespace Car_Simulator_Tests.DataLogic_Service_Tests;
+
+public class StatusMessageServiceTests
+{
+    private StatusMessageService _sut;
+
+    public StatusMessageServiceTests()
+    {
+        _sut = new StatusMessageService();
+    }
+
+
+    #region Current Action Message
+
+    [Fact]
+    public void NoFuel_ShouldReturn_Message()
+    {
+        //Arrange 
+        var userInput = 1;
+        var driverName = "Simon";
+        var gasValue = 0;
+        string expectedMessage = "Refuel to drive the car!";
+
+        //Act 
+        var result = _sut.GetCurrentActionMessage(userInput, gasValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void LeftTurn_ShouldReturn_Message()
+    {
+        //Arrange 
+        var userInput = 1;
+        var driverName = "Simon";
+        var gasValue = 20;
+        string expectedMessage = "Car turns and drives to the left";
+
+        //Act 
+        var result = _sut.GetCurrentActionMessage(userInput, gasValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void RightTurn_ShouldReturn_Message()
+    {
+        //Arrange 
+        var userInput = 2;
+        var driverName = "Simon";
+        var gasValue = 20;
+        string expectedMessage = "Car turns and drives to the right";
+
+        //Act 
+        var result = _sut.GetCurrentActionMessage(userInput, gasValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void Forward_ShouldReturn_Message()
+    {
+        //Arrange 
+        var userInput = 3;
+        var driverName = "Simon";
+        var gasValue = 20;
+        string expectedMessage = "Car drives forward";
+
+        //Act 
+        var result = _sut.GetCurrentActionMessage(userInput, gasValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void Reverse_ShouldReturn_Message()
+    {
+        //Arrange 
+        var userInput = 4;
+        var driverName = "Simon";
+        var gasValue = 20;
+        string expectedMessage = "Car reverses and drives backwards";
+
+        //Act 
+        var result = _sut.GetCurrentActionMessage(userInput, gasValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void Resting_ShouldReturn_Message()
+    {
+        //Arrange 
+        var userInput = 5;
+        var driverName = "Simon";
+        var gasValue = 20;
+        string expectedMessage = "Simon takes a rest";
+
+        //Act 
+        var result = _sut.GetCurrentActionMessage(userInput, gasValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void Refuel_ShouldReturn_Message()
+    {
+        //Arrange 
+        var userInput = 6;
+        var driverName = "Simon";
+        var gasValue = 10;
+        string expectedMessage = "Car refuels";
+
+        //Act 
+        var result = _sut.GetCurrentActionMessage(userInput, gasValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void Exit_ShouldReturn_Message()
+    {
+        //Arrange 
+        var userInput = 7;
+        var driverName = "Simon";
+        var gasValue = 20;
+        string expectedMessage = "Aborted simulation";
+
+        //Act 
+        var result = _sut.GetCurrentActionMessage(userInput, gasValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void BeforeStarting_ShouldReturn_Message()
+    {
+        //Arrange 
+        var userInput = 0;
+        var driverName = "Simon";
+        var gasValue = 20;
+        string expectedMessage = "Car is stationary.";
+
+        //Act 
+        var result = _sut.GetCurrentActionMessage(userInput, gasValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    #endregion
+
+    #region Driver Status Message
+
+    [Fact]
+    public void HighEnergy_ShouldReturn_Message()
+    {
+        //Arrange 
+        var energyValue = 10;
+        var driverName = "Simon";
+        string expectedMessage = "Simon is getting tired, consider taking a rest.";
+
+        //Act 
+        var result = _sut.GetDriverStatusMessage(energyValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void MediumEnergy_ShouldReturn_Message()
+    {
+        //Arrange 
+        var energyValue = 5;
+        var driverName = "Simon";
+        string expectedMessage = "Simon is struggling to stay awake!";
+
+        //Act 
+        var result = _sut.GetDriverStatusMessage(energyValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void LowEnergy_ShouldReturn_Message()
+    {
+        //Arrange 
+        var energyValue = 0;
+        var driverName = "Simon";
+        string expectedMessage = "Simon has fallen asleep!!!! WATCH OUT";
+
+        //Act 
+        var result = _sut.GetDriverStatusMessage(energyValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+
+    #endregion
+
+    #region Car Status Message
+
+    [Fact]
+    public void HighFuel_ShouldReturn_Message()
+    {
+        //Arrange 
+        var gasValue = 10;
+        string expectedMessage = "Car is running out of gas, consider refuelling the car.";
+
+        //Act 
+        var result = _sut.GetCarStatusMessage(gasValue);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void MediumFuel_ShouldReturn_Message()
+    {
+        //Arrange 
+        var gasValue = 5;
+        string expectedMessage = "Car is almost out of gas!";
+
+        //Act 
+        var result = _sut.GetCarStatusMessage(gasValue);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void LowFuel_ShouldReturn_Message()
+    {
+        //Arrange 
+        var gasValue = 0;
+        string expectedMessage = "Car is completely out of gas! You have to refuel to drive the car!";
+
+        //Act 
+        var result = _sut.GetCarStatusMessage(gasValue);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    #endregion
+
+}
