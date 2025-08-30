@@ -380,11 +380,31 @@ public class SimulationLogicServiceTests
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
     }
-
-
     #endregion
 
 
+    #region FUEL
 
+    [Fact]
+    public void Refuel_ShouldReturn_FullFuel()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            EnergyValue = 20,
+            GasValue = 10
+        };
+        var userInput = 6;
+
+        //Act 
+        var result = _sut.PerformAction(userInput, status);
+
+        //Assert
+        Assert.True(result.GasValue == 20);
+    }
+    
+
+
+    #endregion
 }
 
