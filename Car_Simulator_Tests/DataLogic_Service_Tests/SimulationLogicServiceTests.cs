@@ -422,7 +422,6 @@ public class SimulationLogicServiceTests
         Assert.True(result.GasValue < 20);
     }
 
-
     #endregion
 
     #region ENERGY
@@ -446,10 +445,25 @@ public class SimulationLogicServiceTests
         Assert.True(result.EnergyValue < 20);
     }
 
-    
+    [Fact]
+    public void Resting_ShouldReturn_FullEnergy()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.West,
+            MovementAction = MovementAction.Forward,
+            EnergyValue = 10,
+            GasValue = 20
+        };
+        var userInput = 5;
 
+        //Act 
+        var result = _sut.PerformAction(userInput, status);
 
-
+        //Assert
+        Assert.True(result.EnergyValue == 20);
+    }
 
     #endregion
 }
