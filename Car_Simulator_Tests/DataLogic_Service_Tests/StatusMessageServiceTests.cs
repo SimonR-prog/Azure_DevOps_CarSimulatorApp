@@ -163,8 +163,50 @@ public class StatusMessageServiceTests
 
     #region Driver Status Message
 
+    [Fact]
+    public void HighEnergy_ShouldReturn_Message()
+    {
+        //Arrange 
+        var energyValue = 10;
+        var driverName = "Simon";
+        string expectedMessage = "Simon is getting tired, consider taking a rest.";
 
+        //Act 
+        var result = _sut.GetDriverStatusMessage(energyValue, driverName);
 
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void MediumEnergy_ShouldReturn_Message()
+    {
+        //Arrange 
+        var energyValue = 5;
+        var driverName = "Simon";
+        string expectedMessage = "Simon is struggling to stay awake!";
+
+        //Act 
+        var result = _sut.GetDriverStatusMessage(energyValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void LowEnergy_ShouldReturn_Message()
+    {
+        //Arrange 
+        var energyValue = 0;
+        var driverName = "Simon";
+        string expectedMessage = "Simon has fallen asleep!!!! WATCH OUT";
+
+        //Act 
+        var result = _sut.GetDriverStatusMessage(energyValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
 
 
     #endregion
