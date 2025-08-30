@@ -402,7 +402,25 @@ public class SimulationLogicServiceTests
         //Assert
         Assert.True(result.GasValue == 20);
     }
-    
+
+    [Fact]
+    public void Driving_ShouldReturn_LessFuel()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.North,
+            MovementAction = MovementAction.Forward,
+            EnergyValue = 20,
+        };
+        var userInput = 1;
+
+        //Act 
+        var result = _sut.PerformAction(userInput, status);
+
+        //Assert
+        Assert.True(result.GasValue < 20);
+    }
 
 
     #endregion
