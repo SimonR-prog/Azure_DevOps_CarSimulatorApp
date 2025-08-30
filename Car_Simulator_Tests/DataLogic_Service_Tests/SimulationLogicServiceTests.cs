@@ -424,5 +424,33 @@ public class SimulationLogicServiceTests
 
 
     #endregion
+
+    #region ENERGY
+
+    [Fact]
+    public void Driving_ShouldReturn_LessEnergy()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.West,
+            MovementAction = MovementAction.Forward,
+            GasValue = 20
+        };
+        var userInput = 3;
+
+        //Act 
+        var result = _sut.PerformAction(userInput, status);
+
+        //Assert
+        Assert.True(result.EnergyValue < 20);
+    }
+
+    
+
+
+
+
+    #endregion
 }
 
