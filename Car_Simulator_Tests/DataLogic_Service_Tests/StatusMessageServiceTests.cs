@@ -213,9 +213,47 @@ public class StatusMessageServiceTests
 
     #region Car Status Message
 
+    [Fact]
+    public void HighFuel_ShouldReturn_Message()
+    {
+        //Arrange 
+        var gasValue = 10;
+        string expectedMessage = "Car is running out of gas, consider refuelling the car.";
 
+        //Act 
+        var result = _sut.GetCarStatusMessage(gasValue);
 
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
 
+    [Fact]
+    public void MediumFuel_ShouldReturn_Message()
+    {
+        //Arrange 
+        var gasValue = 5;
+        string expectedMessage = "Car is almost out of gas!";
+
+        //Act 
+        var result = _sut.GetCarStatusMessage(gasValue);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
+
+    [Fact]
+    public void LowFuel_ShouldReturn_Message()
+    {
+        //Arrange 
+        var gasValue = 0;
+        string expectedMessage = "Car is completely out of gas! You have to refuel to drive the car!";
+
+        //Act 
+        var result = _sut.GetCarStatusMessage(gasValue);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+    }
 
     #endregion
 
