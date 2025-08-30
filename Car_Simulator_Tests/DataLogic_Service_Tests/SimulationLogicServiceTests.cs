@@ -422,6 +422,28 @@ public class SimulationLogicServiceTests
         Assert.True(result.GasValue < 20);
     }
 
+    [Fact]
+    public void ZeroFuel_ShouldReturn_ZeroFuel()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.West,
+            MovementAction = MovementAction.Forward,
+            EnergyValue = 20,
+            GasValue = 0
+        };
+        var userInput = 3;
+        var expectedGas = 0;
+
+        //Act 
+        var result = _sut.PerformAction(userInput, status);
+
+        //Assert
+        Assert.True(result.GasValue == expectedGas);
+        Assert.False(result.GasValue < expectedGas);
+    }
+
     #endregion
 
     #region ENERGY
@@ -463,6 +485,28 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.True(result.EnergyValue == 20);
+    }
+
+    [Fact]
+    public void ZeroEnergy_ShouldReturn_ZeroEnergy()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.West,
+            MovementAction = MovementAction.Forward,
+            EnergyValue = 0,
+            GasValue = 20
+        };
+        var userInput = 3;
+        var expectedEnergy = 0;
+
+        //Act 
+        var result = _sut.PerformAction(userInput, status);
+
+        //Assert
+        Assert.True(result.EnergyValue == expectedEnergy);
+        Assert.False(result.EnergyValue < expectedEnergy);
     }
 
     #endregion
