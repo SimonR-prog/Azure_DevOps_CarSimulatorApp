@@ -11,13 +11,18 @@ public class APIServiceTests
         _sut = new APIService();
     }
 
+    [Fact]
+    public void GetOneDriver_ShouldReturn_ADriver()
+    {
+        //Arrange
 
 
+        //Act
+        var driver = _sut.GetOneDriver();
 
+        //Assert
+        Assert.NotNull(driver);
 
-
-
-
-
+    }
 
 }
