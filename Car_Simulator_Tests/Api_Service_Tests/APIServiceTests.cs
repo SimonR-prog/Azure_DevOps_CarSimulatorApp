@@ -12,30 +12,35 @@ public class APIServiceTests
     }
 
     [Fact]
-    public void GetOneDriver_ShouldReturn_ADriver()
+    public async Task GetOneDriver_ShouldReturn_ADriver()
     {
         //Arrange
 
 
         //Act
-        var driver = _sut.GetOneDriver();
+        var driver = await _sut.GetOneDriver();
 
         //Assert
+        Assert.NotNull(driver.Results);
         Assert.NotNull(driver);
-
     }
 
     [Fact]
-    public void GetOneDriver_ShouldReturn_ANewDriverEverytime()
+    public async Task GetOneDriver_ShouldReturn_ANewDriverEverytime()
     {
         //Arrange
 
 
         //Act
-        var driver_one = _sut.GetOneDriver();
-        var driver_two = _sut.GetOneDriver();
+        var driver_one = await _sut.GetOneDriver();
+        var driver_two = await _sut.GetOneDriver();
+
+        var driver_one_name = driver_one.Results.First().Name;
+        var driver_two_name = driver_two.Results.First().Name;
 
         //Assert
         Assert.NotEqual(driver_one, driver_two);
+        Assert.NotEqual(driver_one.Results, driver_two.Results);
+        Assert.NotEqual(driver_one_name, driver_two_name);
     }
 }

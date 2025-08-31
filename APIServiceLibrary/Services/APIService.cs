@@ -36,7 +36,7 @@ namespace APIServiceLibrary.Services
                 Console.WriteLine($"Error occurred during the API request: {ex.Message}");
             }
 
-         
+            
 
 
             return driver;
