@@ -25,4 +25,17 @@ public class APIServiceTests
 
     }
 
+    [Fact]
+    public void GetOneDriver_ShouldReturn_ANewDriverEverytime()
+    {
+        //Arrange
+
+
+        //Act
+        var driver_one = _sut.GetOneDriver();
+        var driver_two = _sut.GetOneDriver();
+
+        //Assert
+        Assert.NotEqual(driver_one, driver_two);
+    }
 }
