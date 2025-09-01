@@ -1,17 +1,11 @@
 ﻿using DataLogicLibrary.DTO;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace DataLogicLibrary.Services.Interfaces
+namespace DataLogicLibrary.Services.Interfaces;
+
+public interface ISimulationLogicService
 {
-    public interface ISimulationLogicService
-    {
-        StatusDTO PerformAction(int userInput, StatusDTO currentStatus);
+    StatusDTO PerformAction(int userInput, StatusDTO currentStatus);
 
-        StatusDTO DecreaseStatusValues(int userInput, StatusDTO currentStatus);
+    StatusDTO DecreaseStatusValues(int userInput, StatusDTO currentStatus);
 
-    }
 }
