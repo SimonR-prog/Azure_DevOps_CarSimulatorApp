@@ -1,22 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using CarSimulator.Server.Models;
+﻿using CarSimulator.Server.Models;
 using DataLogicLibrary.Infrastructure.Enums;
 
-namespace CarSimulator.Server.Factories
+namespace CarSimulator.Server.Factories;
+
+public class CarFactory : ICarFactory
 {
-    public class CarFactory : ICarFactory
+    public Car CreateCar()
     {
-        public Car CreateCar()
+        return new Car()
         {
-            return new Car()
-            {
-                CardinalDirection = CardinalDirection.North,
-                GasValue = 20
-            };
-        }
+            CardinalDirection = CardinalDirection.North,
+            GasValue = 20
+        };
     }
 }
