@@ -62,7 +62,7 @@ stages:
               version: 9.0.x
             displayName: 'Install .NET 9 SDK'
 
-          - script: dotnet test $(solution) --configuration $(buildConfiguration) --no-build --verbosity normal
+          - script: dotnet test $(solution) --configuration $(buildConfiguration) --no-build --logger trx --results-directory $(Build.ArtifactStagingDirectory)/TestResults
             displayName: 'Running all tests.'
 
           - task: PublishTestResults@2
