@@ -65,6 +65,14 @@ stages:
           - script: dotnet test $(solution) --configuration $(buildConfiguration) --no-build --verbosity normal
             displayName: 'Running all tests.'
 
+          - task: PublishTestResults@2
+            inputs:
+              testResultsFormat: VSTest
+              testResultsFiles: '$(Build.ArtifactStagingDirectory)/TestResults/*.trx'
+              failTaskOnFailedTests: true
+            condition: succeededOrFailed()
+            displayName: 'Publishing test results.'
+
   - stage: Publish
     displayName: 'Publishing Stage'
     dependsOn: Test
