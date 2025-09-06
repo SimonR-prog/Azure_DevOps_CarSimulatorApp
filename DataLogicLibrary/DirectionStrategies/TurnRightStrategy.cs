@@ -10,6 +10,8 @@ public class TurnRightStrategy : IDirectionStrategy
     {
         CardinalDirection newDirection;
 
+        if (currentStatus.GasValue == 0) { return currentStatus; }
+
         if (currentStatus.MovementAction != MovementAction.Backward)
         {
             switch (currentStatus.CardinalDirection)

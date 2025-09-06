@@ -7,7 +7,7 @@ public class StatusMessageService : IStatusMessageService
     public string? GetCurrentActionMessage(int userInput, int gasValue, string driverName)
     {
         if (userInput != 6 && gasValue == 0)
-            return "Refuel to drive the car!";
+            return "Car has rolled to a stop! Refuel to drive the car!";
 
         return userInput switch
         {
