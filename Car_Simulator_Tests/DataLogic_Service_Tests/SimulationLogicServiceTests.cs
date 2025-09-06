@@ -447,6 +447,42 @@ public class SimulationLogicServiceTests
         Assert.False(result.GasValue < expectedGas);
     }
 
+    [Theory]
+    [InlineData(1, CardinalDirection.North)]
+    [InlineData(2, CardinalDirection.North)]
+    [InlineData(3, CardinalDirection.North)]
+    [InlineData(4, CardinalDirection.North)]
+    [InlineData(1, CardinalDirection.South)]
+    [InlineData(2, CardinalDirection.South)]
+    [InlineData(3, CardinalDirection.South)]
+    [InlineData(4, CardinalDirection.South)]
+    [InlineData(1, CardinalDirection.East)]
+    [InlineData(2, CardinalDirection.East)]
+    [InlineData(3, CardinalDirection.East)]
+    [InlineData(4, CardinalDirection.East)]
+    [InlineData(1, CardinalDirection.West)]
+    [InlineData(2, CardinalDirection.West)]
+    [InlineData(3, CardinalDirection.West)]
+    [InlineData(4, CardinalDirection.West)]
+    public void EmptyFuel_ShouldReturn_SameDirection(int userInput, CardinalDirection startingDirection)
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = startingDirection,
+            MovementAction = MovementAction.Forward,
+            EnergyValue = 20,
+            GasValue = 0
+        };
+
+        //Act 
+        var result = _sut.PerformAction(userInput, status);
+
+        //Assert
+        Assert.True(result.GasValue == 0);
+        Assert.Equal(result.CardinalDirection, status.CardinalDirection);
+    }
+
     #endregion
 
     #region ENERGY

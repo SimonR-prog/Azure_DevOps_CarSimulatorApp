@@ -22,7 +22,7 @@ public class StatusMessageServiceTests
         var userInput = 1;
         var driverName = "Simon";
         var gasValue = 0;
-        string expectedMessage = "Refuel to drive the car!";
+        string expectedMessage = "Car has rolled to a stop! Refuel to drive the car!";
 
         //Act 
         var result = _sut.GetCurrentActionMessage(userInput, gasValue, driverName);
