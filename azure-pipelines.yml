@@ -61,8 +61,8 @@ stages:
               packageType: sdk
               version: 9.0.x
             displayName: 'Install .NET 9 SDK'
-
-          - script: dotnet test $(solution) --configuration $(buildConfiguration) --no-build --verbosity normal
+            
+          - script: dotnet test Car_Simulator_Tests/Car_Simulator_Tests.csproj --configuration $(buildConfiguration) --no-build --verbosity normal
             displayName: 'Running all tests.'
 
   - stage: Publish
