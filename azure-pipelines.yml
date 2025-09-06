@@ -61,9 +61,15 @@ stages:
               packageType: sdk
               version: 9.0.x
             displayName: 'Install .NET 9 SDK'
-
-          - script: dotnet test $(solution) --configuration $(buildConfiguration) --no-build --verbosity normal
+            
+          - script: dotnet test Car_Simulator_Tests/Car_Simulator_Tests.csproj --configuration $(buildConfiguration) --verbosity normal --logger trx
             displayName: 'Running all tests.'
+
+          - task: PublishTestResults@2
+            inputs:
+              testResultsFormat: 'VSTest'
+              testResultsFiles: '**/*.trx'
+            condition: always()
 
   - stage: Publish
     displayName: 'Publishing Stage'
@@ -93,7 +99,7 @@ stages:
   - stage: Deploy
     displayName: 'Deploying Stage'
     dependsOn: Publish
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))   # 👈 only deploy on master
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
     jobs:
       - deployment: DeployJob
         environment: 'Production'

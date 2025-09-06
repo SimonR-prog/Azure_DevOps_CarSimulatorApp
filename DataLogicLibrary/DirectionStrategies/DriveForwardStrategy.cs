@@ -11,6 +11,8 @@ public class DriveForwardStrategy : IDirectionStrategy
     {
         CardinalDirection newDirection;
 
+        if (currentStatus.GasValue == 0) { return currentStatus; }
+
         if (currentStatus.MovementAction != MovementAction.Backward)
         {
              newDirection = currentStatus.CardinalDirection;
