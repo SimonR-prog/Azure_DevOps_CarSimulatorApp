@@ -1,28 +1,23 @@
-﻿using CarSimulator.Server.Models;
-using DataLogicLibrary.DTO;
+﻿using DataLogicLibrary.DTO;
 
-namespace CarSimulator.Server.Models.ViewModels
+namespace CarSimulator.Server.Models.ViewModels;
+
+public class SimulationViewModel
 {
-    public class SimulationViewModel
-    {
 
-        public bool IsRunning { get; set; } = false;
+    public bool IsRunning { get; set; } = false;
 
-        public int SelectedAction { get; set; }
+    public int SelectedAction { get; set; }
 
-        public Car Car { get; set; }
+    public Car Car { get; set; } = null!;
 
-        public Driver Driver { get; set; }
+    public Driver Driver { get; set; } = null!;
 
-        public StatusDTO CurrentStatus { get; set; }
+    public StatusDTO CurrentStatus { get; set; } = null!;
 
-        public string CarStatusMessage { get; set; }
+    public string CarStatusMessage { get; set; } = null!;
 
-        public string DriverStatusMessage { get; set; }
+    public string DriverStatusMessage { get; set; } = null!;
 
-        public string CurrentActionMessage { get; set; }
-
-
-
-    }
+    public string CurrentActionMessage { get; set; } = null!;
 }

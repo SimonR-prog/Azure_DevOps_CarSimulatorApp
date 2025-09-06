@@ -403,8 +403,12 @@ public class SimulationLogicServiceTests
         Assert.True(result.GasValue == 20);
     }
 
-    [Fact]
-    public void Driving_ShouldReturn_LessFuel()
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public void Driving_ShouldReturn_LessFuel(int userInput)
     {
         //Arrange 
         var status = new StatusDTO
@@ -413,7 +417,6 @@ public class SimulationLogicServiceTests
             MovementAction = MovementAction.Forward,
             EnergyValue = 20,
         };
-        var userInput = 1;
 
         //Act 
         var result = _sut.PerformAction(userInput, status);
@@ -448,8 +451,12 @@ public class SimulationLogicServiceTests
 
     #region ENERGY
 
-    [Fact]
-    public void Driving_ShouldReturn_LessEnergy()
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public void Driving_ShouldReturn_LessEnergy(int userInput)
     {
         //Arrange 
         var status = new StatusDTO
@@ -458,7 +465,6 @@ public class SimulationLogicServiceTests
             MovementAction = MovementAction.Forward,
             GasValue = 20
         };
-        var userInput = 3;
 
         //Act 
         var result = _sut.PerformAction(userInput, status);

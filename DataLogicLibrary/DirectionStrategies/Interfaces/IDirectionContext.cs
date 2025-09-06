@@ -1,18 +1,11 @@
-﻿using DataLogicLibrary.Infrastructure.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using DataLogicLibrary.DTO;
+﻿using DataLogicLibrary.DTO;
 
-namespace DataLogicLibrary.DirectionStrategies.Interfaces
+namespace DataLogicLibrary.DirectionStrategies.Interfaces;
+
+public interface IDirectionContext
 {
-    public interface IDirectionContext
-    {
-        void SetStrategy(IDirectionStrategy strategy);
+    void SetStrategy(IDirectionStrategy strategy);
 
-        StatusDTO ExecuteStrategy(StatusDTO currentStatus);
+    StatusDTO ExecuteStrategy(StatusDTO currentStatus);
 
-    }
 }

@@ -1,18 +1,14 @@
 ﻿using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net.Http.Headers;
-using System.Text;
-using System.Threading.Tasks;
 using APIServiceLibrary.DTO;
-using System.Net.Http;
 
-namespace APIServiceLibrary.Services
+namespace APIServiceLibrary.Services;
+
+public class APIService : IAPIService
 {
-    public class APIService : IAPIService
+    public async Task<ResultsDTO> GetOneDriver()
     {
-        public async Task<ResultsDTO> GetOneDriver()
+        try
         {
             using var client = new HttpClient();
             client.BaseAddress = new Uri("https://randomuser.me/api/");
@@ -21,26 +17,21 @@ namespace APIServiceLibrary.Services
 
             var driver = new ResultsDTO();
 
-            try
+            var response = await client.GetAsync("https://randomuser.me/api/").ConfigureAwait(false);
+            if (response.IsSuccessStatusCode)
             {
-                var response = await client.GetAsync("https://randomuser.me/api/").ConfigureAwait(false);
-                if (response.IsSuccessStatusCode)
-                {
-                    var responseBody = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
-                    driver = JsonConvert.DeserializeObject<ResultsDTO>(responseBody);
-                }
+                var responseBody = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                driver = JsonConvert.DeserializeObject<ResultsDTO>(responseBody);
             }
-
-            catch (Exception ex)
+            if (driver != null)
             {
-                Console.WriteLine($"Error occurred during the API request: {ex.Message}");
+                return driver;
             }
-
-         
-
-
-            return driver;
-
         }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error occurred during the API request: {ex.Message}");
+        }
+        return new ResultsDTO();
     }
 }
