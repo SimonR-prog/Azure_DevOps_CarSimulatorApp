@@ -35,19 +35,14 @@ public class Program
 
         builder.Services.AddScoped<SimulationLogicService.DirectionStrategyResolver>(serviceProvider => movementAction =>
         {
-            switch (movementAction)
+            return movementAction switch
             {
-                case MovementAction.Left:
-                    return serviceProvider.GetService<TurnLeftStrategy>();
-                case MovementAction.Right:
-                    return serviceProvider.GetService<TurnRightStrategy>();
-                case MovementAction.Forward:
-                    return serviceProvider.GetService<DriveForwardStrategy>();
-                case MovementAction.Backward:
-                    return serviceProvider.GetService<ReverseStrategy>();
-                default:
-                    throw new KeyNotFoundException();
-            }
+                MovementAction.Left => serviceProvider.GetRequiredService<TurnLeftStrategy>(),
+                MovementAction.Right => serviceProvider.GetRequiredService<TurnRightStrategy>(),
+                MovementAction.Forward => serviceProvider.GetRequiredService<DriveForwardStrategy>(),
+                MovementAction.Backward => serviceProvider.GetRequiredService<ReverseStrategy>(),
+                _ => throw new KeyNotFoundException(),
+            };
         });
 
         var app = builder.Build();

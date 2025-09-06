@@ -2,5 +2,5 @@
 
 public class ResultsDTO
 {
-    public List<ResultDTO> Results { get; set; }
+    public List<ResultDTO> Results { get; set; } = null!;
 }

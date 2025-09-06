@@ -63,7 +63,7 @@ public class SimulationLogicService : ISimulationLogicService
     public StatusDTO DecreaseStatusValues(int userInput, StatusDTO currentStatus)
     {
 
-        Random random = new Random();
+        Random random = new();
         int energyDecrease = random.Next(1, 6);
         int gasDecrease = random.Next(1, 6);
 
