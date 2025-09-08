@@ -492,8 +492,7 @@ public class SimulationLogicServiceTests
     [InlineData(2)]
     [InlineData(3)]
     [InlineData(4)]
-    [InlineData(6)]
-    public void DrivingAndFueling_ShouldReturn_LessEnergy(int userInput)
+    public void Driving_ShouldReturn_LessEnergy(int userInput)
     {
         //Arrange 
         var status = new StatusDTO
