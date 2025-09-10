@@ -54,6 +54,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -75,6 +76,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -96,6 +98,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -117,6 +120,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     #endregion
@@ -142,6 +146,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -163,6 +168,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -184,6 +190,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -205,6 +212,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     #endregion
@@ -229,6 +237,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -250,6 +259,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -271,6 +281,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -292,6 +303,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     #endregion
@@ -316,6 +328,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -337,6 +350,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -358,6 +372,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -379,6 +394,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
     #endregion
 
@@ -400,6 +416,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.True(result.GasValue == 20);
+        Assert.NotNull(result);
     }
 
     [Theory]
@@ -422,6 +439,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.True(result.GasValue < 20);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -444,6 +462,7 @@ public class SimulationLogicServiceTests
         //Assert
         Assert.True(result.GasValue == expectedGas);
         Assert.False(result.GasValue < expectedGas);
+        Assert.NotNull(result);
     }
 
     [Theory]
@@ -480,6 +499,7 @@ public class SimulationLogicServiceTests
         //Assert
         Assert.True(result.GasValue == 0);
         Assert.Equal(result.CardinalDirection, status.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     #endregion
@@ -507,6 +527,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.True(result.EnergyValue < 20);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -527,6 +548,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.True(result.EnergyValue == 20);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -549,8 +571,12 @@ public class SimulationLogicServiceTests
         //Assert
         Assert.True(result.EnergyValue == expectedEnergy);
         Assert.False(result.EnergyValue < expectedEnergy);
+        Assert.NotNull(result);
     }
 
     #endregion
+
+
+
 }
 
