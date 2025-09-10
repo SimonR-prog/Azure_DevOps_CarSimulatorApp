@@ -19,7 +19,7 @@ public class StatusMessageServiceTests
     public void NoFuel_ShouldReturn_Message()
     {
         //Arrange 
-        var userInput = 1;
+        var userInput = "left";
         var driverName = "Simon";
         var gasValue = 0;
         string expectedMessage = "Car has rolled to a stop! Refuel to drive the car!";
@@ -35,7 +35,7 @@ public class StatusMessageServiceTests
     public void LeftTurn_ShouldReturn_Message()
     {
         //Arrange 
-        var userInput = 1;
+        var userInput = "left";
         var driverName = "Simon";
         var gasValue = 20;
         string expectedMessage = "Car turns and drives to the left";
@@ -51,7 +51,7 @@ public class StatusMessageServiceTests
     public void RightTurn_ShouldReturn_Message()
     {
         //Arrange 
-        var userInput = 2;
+        var userInput = "right";
         var driverName = "Simon";
         var gasValue = 20;
         string expectedMessage = "Car turns and drives to the right";
@@ -67,7 +67,7 @@ public class StatusMessageServiceTests
     public void Forward_ShouldReturn_Message()
     {
         //Arrange 
-        var userInput = 3;
+        var userInput = "forward";
         var driverName = "Simon";
         var gasValue = 20;
         string expectedMessage = "Car drives forward";
@@ -83,7 +83,7 @@ public class StatusMessageServiceTests
     public void Reverse_ShouldReturn_Message()
     {
         //Arrange 
-        var userInput = 4;
+        var userInput = "reverse";
         var driverName = "Simon";
         var gasValue = 20;
         string expectedMessage = "Car reverses and drives backwards";
@@ -99,7 +99,7 @@ public class StatusMessageServiceTests
     public void Resting_ShouldReturn_Message()
     {
         //Arrange 
-        var userInput = 5;
+        var userInput = "rest";
         var driverName = "Simon";
         var gasValue = 20;
         string expectedMessage = "Simon takes a rest";
@@ -115,7 +115,7 @@ public class StatusMessageServiceTests
     public void Refuel_ShouldReturn_Message()
     {
         //Arrange 
-        var userInput = 6;
+        var userInput = "refuel";
         var driverName = "Simon";
         var gasValue = 10;
         string expectedMessage = "Car refuels";
@@ -131,7 +131,7 @@ public class StatusMessageServiceTests
     public void Exit_ShouldReturn_Message()
     {
         //Arrange 
-        var userInput = 7;
+        var userInput = "exit";
         var driverName = "Simon";
         var gasValue = 20;
         string expectedMessage = "Aborted simulation";
@@ -147,7 +147,7 @@ public class StatusMessageServiceTests
     public void BeforeStarting_ShouldReturn_Message()
     {
         //Arrange 
-        var userInput = 0;
+        var userInput = "";
         var driverName = "Simon";
         var gasValue = 20;
         string expectedMessage = "Car is stationary.";
