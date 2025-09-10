@@ -173,48 +173,88 @@ public class StatusMessageServiceTests
     #region Driver Status Message
 
     [Fact]
-    public void HighEnergy_ShouldReturn_Message()
+    public void FullEnergy_AndStartedGame_ShouldReturn_Message()
+    {
+        //Arrange 
+        var energyValue = 20;
+        var userInput = "forward";
+        var driverName = "Simon";
+        string expectedMessage = "Simon is feeling rested.";
+
+        //Act 
+        var result = _sut.GetDriverStatusMessage(energyValue, driverName, userInput);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
+    }
+
+    [Fact]
+    public void FullEnergy_AndNOTStartedGame_ShouldReturn_NoMessage()
+    {
+        //Arrange 
+        var energyValue = 20;
+        var userInput = "";
+        var driverName = "Simon";
+        string expectedMessage = null!;
+
+        //Act 
+        var result = _sut.GetDriverStatusMessage(energyValue, driverName, userInput);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public void TenEnergy_ShouldReturn_Message()
     {
         //Arrange 
         var energyValue = 10;
+        var userInput = "forward";
         var driverName = "Simon";
         string expectedMessage = "Simon is getting tired, consider taking a rest.";
 
         //Act 
-        var result = _sut.GetDriverStatusMessage(energyValue, driverName);
+        var result = _sut.GetDriverStatusMessage(energyValue, driverName, userInput);
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
     [Fact]
-    public void MediumEnergy_ShouldReturn_Message()
+    public void FiveEnergy_ShouldReturn_Message()
     {
         //Arrange 
         var energyValue = 5;
+        var userInput = "forward";
         var driverName = "Simon";
         string expectedMessage = "Simon is struggling to stay awake!";
 
         //Act 
-        var result = _sut.GetDriverStatusMessage(energyValue, driverName);
+        var result = _sut.GetDriverStatusMessage(energyValue, driverName, userInput);
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
     [Fact]
-    public void LowEnergy_ShouldReturn_Message()
+    public void ZeroEnergy_ShouldReturn_Message()
     {
         //Arrange 
         var energyValue = 0;
+        var userInput = "forward";
         var driverName = "Simon";
         string expectedMessage = "Simon has fallen asleep!!!! WATCH OUT";
 
         //Act 
-        var result = _sut.GetDriverStatusMessage(energyValue, driverName);
+        var result = _sut.GetDriverStatusMessage(energyValue, driverName, userInput);
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
 
@@ -223,14 +263,47 @@ public class StatusMessageServiceTests
     #region Car Status Message
 
     [Fact]
-    public void HighFuel_ShouldReturn_Message()
+    public void FullFuel_AndStartedGame_ShouldReturn_Message()
     {
         //Arrange 
+        var userInput = "forward";
+        var gasValue = 20;
+        string expectedMessage = "The car has plenty of gas.";
+
+        //Act 
+        var result = _sut.GetCarStatusMessage(gasValue, userInput);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
+    }
+
+    [Fact]
+    public void FullFuel_AndNOTStartedGame_ShouldReturn_NoMessage()
+    {
+        //Arrange 
+        var userInput = "";
+        var gasValue = 20;
+        string expectedMessage = null!;
+
+        //Act 
+        var result = _sut.GetCarStatusMessage(gasValue, userInput);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public void TenFuel_ShouldReturn_Message()
+    {
+        //Arrange 
+        var userInput = "forward";
         var gasValue = 10;
         string expectedMessage = "Car is running out of gas, consider refuelling the car.";
 
         //Act 
-        var result = _sut.GetCarStatusMessage(gasValue);
+        var result = _sut.GetCarStatusMessage(gasValue, userInput);
 
         //Assert
         Assert.Equal(expectedMessage, result);
@@ -238,14 +311,15 @@ public class StatusMessageServiceTests
     }
 
     [Fact]
-    public void MediumFuel_ShouldReturn_Message()
+    public void FiveFuel_ShouldReturn_Message()
     {
         //Arrange 
+        var userInput = "forward";
         var gasValue = 5;
         string expectedMessage = "Car is almost out of gas!";
 
         //Act 
-        var result = _sut.GetCarStatusMessage(gasValue);
+        var result = _sut.GetCarStatusMessage(gasValue, userInput);
 
         //Assert
         Assert.Equal(expectedMessage, result);
@@ -253,14 +327,15 @@ public class StatusMessageServiceTests
     }
 
     [Fact]
-    public void LowFuel_ShouldReturn_Message()
+    public void ZeroFuel_ShouldReturn_Message()
     {
         //Arrange 
+        var userInput = "forward";
         var gasValue = 0;
         string expectedMessage = "Car is completely out of gas! You have to refuel to drive the car!";
 
         //Act 
-        var result = _sut.GetCarStatusMessage(gasValue);
+        var result = _sut.GetCarStatusMessage(gasValue, userInput);
 
         //Assert
         Assert.Equal(expectedMessage, result);
