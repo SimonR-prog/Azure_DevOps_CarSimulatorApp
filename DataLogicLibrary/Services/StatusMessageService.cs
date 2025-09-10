@@ -22,8 +22,11 @@ public class StatusMessageService : IStatusMessageService
         };
     }
 
-    public string? GetDriverStatusMessage(int energyValue, string driverName)
+    public string? GetDriverStatusMessage(int energyValue, string driverName, string userInput)
     {
+        if (energyValue > 10 && !string.IsNullOrEmpty(userInput))
+            return $"{driverName} is feeling rested.";
+
         if (energyValue <= 10 && energyValue > 5)
             return $"{driverName} is getting tired, consider taking a rest.";
 
@@ -36,8 +39,11 @@ public class StatusMessageService : IStatusMessageService
         return null;
     }
 
-    public string? GetCarStatusMessage(int gasValue)
+    public string? GetCarStatusMessage(int gasValue, string userInput)
     {
+        if (gasValue > 10 && !string.IsNullOrEmpty(userInput))
+            return "The car has plenty of gas.";
+
         if (gasValue <= 10 && gasValue > 5)
             return "Car is running out of gas, consider refuelling the car.";
 
