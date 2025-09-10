@@ -435,7 +435,7 @@ public class SimulationLogicServiceTests
         };
 
         //Act 
-        var result = _sut.PerformAction(userInput, status);
+        var result = _sut.DecreaseStatusValues(userInput, status);
 
         //Assert
         Assert.True(result.GasValue < 20);
@@ -457,7 +457,7 @@ public class SimulationLogicServiceTests
         var expectedGas = 0;
 
         //Act 
-        var result = _sut.PerformAction(userInput, status);
+        var result = _sut.DecreaseStatusValues(userInput, status);
 
         //Assert
         Assert.True(result.GasValue == expectedGas);
@@ -523,7 +523,7 @@ public class SimulationLogicServiceTests
         };
 
         //Act 
-        var result = _sut.PerformAction(userInput, status);
+        var result = _sut.DecreaseStatusValues(userInput, status);
 
         //Assert
         Assert.True(result.EnergyValue < 20);
@@ -566,7 +566,7 @@ public class SimulationLogicServiceTests
         var expectedEnergy = 0;
 
         //Act 
-        var result = _sut.PerformAction(userInput, status);
+        var result = _sut.DecreaseStatusValues(userInput, status);
 
         //Assert
         Assert.True(result.EnergyValue == expectedEnergy);
@@ -577,6 +577,11 @@ public class SimulationLogicServiceTests
     #endregion
 
 
+    #region 
 
+
+
+
+    #endregion
 }
 
