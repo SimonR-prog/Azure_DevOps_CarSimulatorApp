@@ -29,6 +29,7 @@ public class StatusMessageServiceTests
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -45,6 +46,7 @@ public class StatusMessageServiceTests
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -61,6 +63,7 @@ public class StatusMessageServiceTests
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -77,6 +80,7 @@ public class StatusMessageServiceTests
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -93,6 +97,7 @@ public class StatusMessageServiceTests
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -109,6 +114,7 @@ public class StatusMessageServiceTests
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -125,6 +131,7 @@ public class StatusMessageServiceTests
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -141,6 +148,7 @@ public class StatusMessageServiceTests
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -157,6 +165,7 @@ public class StatusMessageServiceTests
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
     #endregion
@@ -225,6 +234,7 @@ public class StatusMessageServiceTests
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -239,6 +249,7 @@ public class StatusMessageServiceTests
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -253,6 +264,7 @@ public class StatusMessageServiceTests
 
         //Assert
         Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
     }
 
     #endregion
