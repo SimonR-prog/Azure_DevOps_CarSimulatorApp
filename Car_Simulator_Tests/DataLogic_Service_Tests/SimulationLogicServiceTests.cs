@@ -435,7 +435,7 @@ public class SimulationLogicServiceTests
         };
 
         //Act 
-        var result = _sut.PerformAction(userInput, status);
+        var result = _sut.DecreaseStatusValues(userInput, status);
 
         //Assert
         Assert.True(result.GasValue < 20);
@@ -457,7 +457,7 @@ public class SimulationLogicServiceTests
         var expectedGas = 0;
 
         //Act 
-        var result = _sut.PerformAction(userInput, status);
+        var result = _sut.DecreaseStatusValues(userInput, status);
 
         //Assert
         Assert.True(result.GasValue == expectedGas);
@@ -523,7 +523,7 @@ public class SimulationLogicServiceTests
         };
 
         //Act 
-        var result = _sut.PerformAction(userInput, status);
+        var result = _sut.DecreaseStatusValues(userInput, status);
 
         //Assert
         Assert.True(result.EnergyValue < 20);
@@ -566,7 +566,7 @@ public class SimulationLogicServiceTests
         var expectedEnergy = 0;
 
         //Act 
-        var result = _sut.PerformAction(userInput, status);
+        var result = _sut.DecreaseStatusValues(userInput, status);
 
         //Assert
         Assert.True(result.EnergyValue == expectedEnergy);
@@ -577,6 +577,68 @@ public class SimulationLogicServiceTests
     #endregion
 
 
+    #region INVALID
 
+    [Fact]
+    public void InvalidUserInput_ShouldReturn_NoChangeInDirection()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.West,
+            MovementAction = MovementAction.Forward,
+            EnergyValue = 20,
+            GasValue = 20
+        };
+        var userInput = "Koda";
+
+        //Act and Assert
+        Assert.Throws<InvalidOperationException>(() => _sut.PerformAction(userInput, status));
+    }
+
+    [Fact]
+    public void NullUserInput_ShouldReturn_ThrownNullException()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.West,
+            MovementAction = MovementAction.Forward,
+            EnergyValue = 20,
+            GasValue = 20
+        };
+
+        //Act and Assert
+        Assert.Throws<InvalidOperationException>(() => _sut.PerformAction(null!, status));
+    }
+
+    [Fact]
+    public void EmptyUserInput_ShouldReturn_ThrownNullException()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.West,
+            MovementAction = MovementAction.Forward,
+            EnergyValue = 20,
+            GasValue = 20
+        };
+        var userInput = string.Empty;
+
+        //Act and Assert
+        Assert.Throws<InvalidOperationException>(() => _sut.PerformAction(userInput, status));
+    }
+
+    [Fact]
+    public void NullStatusDTO_ShouldReturn_ThrownNullException()
+    {
+        //Arrange 
+        var userInput = string.Empty;
+
+        //Act and Assert
+        Assert.Throws<InvalidOperationException>(() => _sut.PerformAction(userInput, null!));
+    }
+
+    #endregion
 }
 

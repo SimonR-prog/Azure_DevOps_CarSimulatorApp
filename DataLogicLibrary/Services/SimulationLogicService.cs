@@ -49,6 +49,7 @@ public class SimulationLogicService : ISimulationLogicService
             case "rest":
                 currentStatus.EnergyValue = 20;
                 return currentStatus;
+
             case "refuel":
                 currentStatus.GasValue = 20;
                 return currentStatus;
