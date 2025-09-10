@@ -344,4 +344,88 @@ public class StatusMessageServiceTests
 
     #endregion
 
+    #region INVALID
+
+    [Fact]
+    public void CurrentActionMessage_InvalidUserInput_ShouldReturn_Message()
+    {
+        //Arrange 
+        var gasValue = 20;
+        var userInput = "Koda";
+        var driverName = "Simon";
+        string expectedMessage = "Car is stationary.";
+
+        //Act 
+        var result = _sut.GetCurrentActionMessage(userInput, gasValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
+    }
+
+    [Fact]
+    public void CurrentActionMessage_EmptyUserInput_ShouldReturn_Message()
+    {
+        //Arrange 
+        var gasValue = 20;
+        var userInput = string.Empty;
+        var driverName = "Simon";
+        string expectedMessage = "Car is stationary.";
+
+        //Act 
+        var result = _sut.GetCurrentActionMessage(userInput, gasValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
+    }
+
+    [Fact]
+    public void CurrentActionMessage_NullUserInput_ShouldReturn_Message()
+    {
+        //Arrange 
+        var gasValue = 20;
+        string? userInput = null!;
+        var driverName = "Simon";
+        string expectedMessage = "Car is stationary.";
+
+        //Act 
+        var result = _sut.GetCurrentActionMessage(userInput, gasValue, driverName);
+
+        //Assert
+        Assert.Equal(expectedMessage, result);
+        Assert.NotNull(result);
+    }
+
+    [Fact]
+    public void DriverStatusMessage_NullUserInput_ShouldReturn_Null()
+    {
+        //Arrange 
+        var energyValue = 20;
+        string? userInput = null!;
+        var driverName = "Simon";
+
+        //Act 
+        var result = _sut.GetDriverStatusMessage(energyValue, driverName, userInput);
+
+        //Assert
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public void CarStatusMessage_NullUserInput_ShouldReturn_Null()
+    {
+        //Arrange 
+        var energyValue = 20;
+        string? userInput = null!;
+
+        //Act 
+        var result = _sut.GetCarStatusMessage(energyValue, userInput);
+
+        //Assert
+        Assert.Null(result);
+    }
+
+    #endregion
+
 }
