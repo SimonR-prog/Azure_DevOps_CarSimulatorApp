@@ -32,7 +32,7 @@ public class CarSimulatorController : Controller
 
     public async Task<IActionResult> Index(SimulationViewModel viewModel)
     {
-        if (viewModel.SelectedAction == 7)
+        if (viewModel.SelectedAction == "exit")
         {
             return RedirectToAction("Index");
         }
