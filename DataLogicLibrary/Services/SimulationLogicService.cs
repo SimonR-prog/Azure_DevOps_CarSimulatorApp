@@ -26,30 +26,31 @@ public class SimulationLogicService : ISimulationLogicService
     
 
 
-    public StatusDTO PerformAction(int userInput, StatusDTO currentStatus)
+    public StatusDTO PerformAction(string userInput, StatusDTO currentStatus)
     {
         switch (userInput)
         {
-            case 1:
+            case "left":
                 _directionContext.SetStrategy(_turnLeftStrategy);
                 break;
 
-            case 2:
+            case "right":
                 _directionContext.SetStrategy(_turnRightStrategy);
                 break;
 
-            case 3:
+            case "forward":
                 _directionContext.SetStrategy(_driveForwardStrategy);
                 break;
 
-            case 4:
+            case "reverse":
                 _directionContext.SetStrategy(_reverseStrategy);
                 break;
 
-            case 5:
+            case "rest":
                 currentStatus.EnergyValue = 20;
                 return currentStatus;
-            case 6:
+
+            case "refuel":
                 currentStatus.GasValue = 20;
                 return currentStatus;
 
@@ -60,7 +61,7 @@ public class SimulationLogicService : ISimulationLogicService
 
     }
 
-    public StatusDTO DecreaseStatusValues(int userInput, StatusDTO currentStatus)
+    public StatusDTO DecreaseStatusValues(string userInput, StatusDTO currentStatus)
     {
 
         Random random = new();
@@ -69,7 +70,7 @@ public class SimulationLogicService : ISimulationLogicService
 
         currentStatus.EnergyValue -= energyDecrease;
 
-        var driverIsRestingValue = 5;
+        var driverIsRestingValue = "rest";
 
         if (userInput != driverIsRestingValue)
             currentStatus.GasValue -= gasDecrease;

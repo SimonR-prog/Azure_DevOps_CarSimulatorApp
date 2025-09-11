@@ -46,7 +46,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 3;
+        var userInput = "forward";
         var expectedDirection = CardinalDirection.North;
 
         //Act 
@@ -54,6 +54,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -67,7 +68,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 1;
+        var userInput = "left";
         var expectedDirection = CardinalDirection.West;
 
         //Act 
@@ -75,6 +76,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -88,7 +90,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 2;
+        var userInput = "right";
         var expectedDirection = CardinalDirection.East;
 
         //Act 
@@ -96,6 +98,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -109,7 +112,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 4;
+        var userInput = "reverse";
         var expectedDirection = CardinalDirection.South;
 
         //Act 
@@ -117,6 +120,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     #endregion
@@ -134,7 +138,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 3;
+        var userInput = "forward";
         var expectedDirection = CardinalDirection.East;
 
         //Act 
@@ -142,6 +146,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -155,7 +160,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 1;
+        var userInput = "left";
         var expectedDirection = CardinalDirection.North;
 
         //Act 
@@ -163,6 +168,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -176,7 +182,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 2;
+        var userInput = "right";
         var expectedDirection = CardinalDirection.South;
 
         //Act 
@@ -184,6 +190,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -197,7 +204,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 4;
+        var userInput = "reverse";
         var expectedDirection = CardinalDirection.West;
 
         //Act 
@@ -205,6 +212,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     #endregion
@@ -221,7 +229,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 3;
+        var userInput = "forward";
         var expectedDirection = CardinalDirection.South;
 
         //Act 
@@ -229,6 +237,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -242,7 +251,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 1;
+        var userInput = "left";
         var expectedDirection = CardinalDirection.East;
 
         //Act 
@@ -250,6 +259,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -263,7 +273,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 2;
+        var userInput = "right";
         var expectedDirection = CardinalDirection.West;
 
         //Act 
@@ -271,6 +281,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -284,7 +295,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 4;
+        var userInput = "reverse";
         var expectedDirection = CardinalDirection.North;
 
         //Act 
@@ -292,6 +303,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     #endregion
@@ -308,7 +320,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 3;
+        var userInput = "forward";
         var expectedDirection = CardinalDirection.West;
 
         //Act 
@@ -316,6 +328,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -329,7 +342,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 1;
+        var userInput = "left";
         var expectedDirection = CardinalDirection.South;
 
         //Act 
@@ -337,6 +350,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -350,7 +364,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 2;
+        var userInput = "right";
         var expectedDirection = CardinalDirection.North;
 
         //Act 
@@ -358,6 +372,7 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -371,7 +386,7 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 20
         };
-        var userInput = 4;
+        var userInput = "reverse";
         var expectedDirection = CardinalDirection.East;
 
         //Act 
@@ -379,9 +394,9 @@ public class SimulationLogicServiceTests
 
         //Assert
         Assert.Equal(expectedDirection, result.CardinalDirection);
+        Assert.NotNull(result);
     }
     #endregion
-
 
     #region FUEL
 
@@ -394,21 +409,22 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 10
         };
-        var userInput = 6;
+        var userInput = "refuel";
 
         //Act 
         var result = _sut.PerformAction(userInput, status);
 
         //Assert
         Assert.True(result.GasValue == 20);
+        Assert.NotNull(result);
     }
 
     [Theory]
-    [InlineData(1)]
-    [InlineData(2)]
-    [InlineData(3)]
-    [InlineData(4)]
-    public void Driving_ShouldReturn_LessFuel(int userInput)
+    [InlineData("left")]
+    [InlineData("right")]
+    [InlineData("forward")]
+    [InlineData("reverse")]
+    public void Driving_ShouldReturn_LessFuel(string userInput)
     {
         //Arrange 
         var status = new StatusDTO
@@ -419,10 +435,11 @@ public class SimulationLogicServiceTests
         };
 
         //Act 
-        var result = _sut.PerformAction(userInput, status);
+        var result = _sut.DecreaseStatusValues(userInput, status);
 
         //Assert
         Assert.True(result.GasValue < 20);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -436,35 +453,36 @@ public class SimulationLogicServiceTests
             EnergyValue = 20,
             GasValue = 0
         };
-        var userInput = 3;
+        var userInput = "forward";
         var expectedGas = 0;
 
         //Act 
-        var result = _sut.PerformAction(userInput, status);
+        var result = _sut.DecreaseStatusValues(userInput, status);
 
         //Assert
         Assert.True(result.GasValue == expectedGas);
         Assert.False(result.GasValue < expectedGas);
+        Assert.NotNull(result);
     }
 
     [Theory]
-    [InlineData(1, CardinalDirection.North)]
-    [InlineData(2, CardinalDirection.North)]
-    [InlineData(3, CardinalDirection.North)]
-    [InlineData(4, CardinalDirection.North)]
-    [InlineData(1, CardinalDirection.South)]
-    [InlineData(2, CardinalDirection.South)]
-    [InlineData(3, CardinalDirection.South)]
-    [InlineData(4, CardinalDirection.South)]
-    [InlineData(1, CardinalDirection.East)]
-    [InlineData(2, CardinalDirection.East)]
-    [InlineData(3, CardinalDirection.East)]
-    [InlineData(4, CardinalDirection.East)]
-    [InlineData(1, CardinalDirection.West)]
-    [InlineData(2, CardinalDirection.West)]
-    [InlineData(3, CardinalDirection.West)]
-    [InlineData(4, CardinalDirection.West)]
-    public void EmptyFuel_ShouldReturn_SameDirection(int userInput, CardinalDirection startingDirection)
+    [InlineData("left", CardinalDirection.North)]
+    [InlineData("right", CardinalDirection.North)]
+    [InlineData("forward", CardinalDirection.North)]
+    [InlineData("reverse", CardinalDirection.North)]
+    [InlineData("left", CardinalDirection.South)]
+    [InlineData("right", CardinalDirection.South)]
+    [InlineData("forward", CardinalDirection.South)]
+    [InlineData("reverse", CardinalDirection.South)]
+    [InlineData("left", CardinalDirection.East)]
+    [InlineData("right", CardinalDirection.East)]
+    [InlineData("forward", CardinalDirection.East)]
+    [InlineData("reverse", CardinalDirection.East)]
+    [InlineData("left", CardinalDirection.West)]
+    [InlineData("right", CardinalDirection.West)]
+    [InlineData("forward", CardinalDirection.West)]
+    [InlineData("reverse", CardinalDirection.West)]
+    public void EmptyFuel_ShouldReturn_SameDirection(string userInput, CardinalDirection startingDirection)
     {
         //Arrange 
         var status = new StatusDTO
@@ -481,6 +499,7 @@ public class SimulationLogicServiceTests
         //Assert
         Assert.True(result.GasValue == 0);
         Assert.Equal(result.CardinalDirection, status.CardinalDirection);
+        Assert.NotNull(result);
     }
 
     #endregion
@@ -488,11 +507,12 @@ public class SimulationLogicServiceTests
     #region ENERGY
 
     [Theory]
-    [InlineData(1)]
-    [InlineData(2)]
-    [InlineData(3)]
-    [InlineData(4)]
-    public void Driving_ShouldReturn_LessEnergy(int userInput)
+    [InlineData("left")]
+    [InlineData("right")]
+    [InlineData("forward")]
+    [InlineData("reverse")]
+    [InlineData("refuel")]
+    public void DrivingAndFueling_ShouldReturn_LessEnergy(string userInput)
     {
         //Arrange 
         var status = new StatusDTO
@@ -503,10 +523,11 @@ public class SimulationLogicServiceTests
         };
 
         //Act 
-        var result = _sut.PerformAction(userInput, status);
+        var result = _sut.DecreaseStatusValues(userInput, status);
 
         //Assert
         Assert.True(result.EnergyValue < 20);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -520,13 +541,14 @@ public class SimulationLogicServiceTests
             EnergyValue = 10,
             GasValue = 20
         };
-        var userInput = 5;
+        var userInput = "rest";
 
         //Act 
         var result = _sut.PerformAction(userInput, status);
 
         //Assert
         Assert.True(result.EnergyValue == 20);
+        Assert.NotNull(result);
     }
 
     [Fact]
@@ -540,15 +562,81 @@ public class SimulationLogicServiceTests
             EnergyValue = 0,
             GasValue = 20
         };
-        var userInput = 3;
+        var userInput = "forward";
         var expectedEnergy = 0;
 
         //Act 
-        var result = _sut.PerformAction(userInput, status);
+        var result = _sut.DecreaseStatusValues(userInput, status);
 
         //Assert
         Assert.True(result.EnergyValue == expectedEnergy);
         Assert.False(result.EnergyValue < expectedEnergy);
+        Assert.NotNull(result);
+    }
+
+    #endregion
+
+
+    #region INVALID
+
+    [Fact]
+    public void InvalidUserInput_ShouldReturn_NoChangeInDirection()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.West,
+            MovementAction = MovementAction.Forward,
+            EnergyValue = 20,
+            GasValue = 20
+        };
+        var userInput = "Koda";
+
+        //Act and Assert
+        Assert.Throws<InvalidOperationException>(() => _sut.PerformAction(userInput, status));
+    }
+
+    [Fact]
+    public void NullUserInput_ShouldReturn_ThrownNullException()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.West,
+            MovementAction = MovementAction.Forward,
+            EnergyValue = 20,
+            GasValue = 20
+        };
+
+        //Act and Assert
+        Assert.Throws<InvalidOperationException>(() => _sut.PerformAction(null!, status));
+    }
+
+    [Fact]
+    public void EmptyUserInput_ShouldReturn_ThrownNullException()
+    {
+        //Arrange 
+        var status = new StatusDTO
+        {
+            CardinalDirection = CardinalDirection.West,
+            MovementAction = MovementAction.Forward,
+            EnergyValue = 20,
+            GasValue = 20
+        };
+        var userInput = string.Empty;
+
+        //Act and Assert
+        Assert.Throws<InvalidOperationException>(() => _sut.PerformAction(userInput, status));
+    }
+
+    [Fact]
+    public void NullStatusDTO_ShouldReturn_ThrownNullException()
+    {
+        //Arrange 
+        var userInput = string.Empty;
+
+        //Act and Assert
+        Assert.Throws<InvalidOperationException>(() => _sut.PerformAction(userInput, null!));
     }
 
     #endregion

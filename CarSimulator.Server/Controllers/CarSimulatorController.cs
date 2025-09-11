@@ -32,7 +32,7 @@ public class CarSimulatorController : Controller
 
     public async Task<IActionResult> Index(SimulationViewModel viewModel)
     {
-        if (viewModel.SelectedAction == 7)
+        if (viewModel.SelectedAction == "exit")
         {
             return RedirectToAction("Index");
         }
@@ -59,8 +59,8 @@ public class CarSimulatorController : Controller
             }
 
             viewModel.CurrentActionMessage = _statusMessageService.GetCurrentActionMessage(viewModel.SelectedAction, viewModel.CurrentStatus.GasValue, viewModel.Driver.First)!;
-            viewModel.DriverStatusMessage = _statusMessageService.GetDriverStatusMessage(viewModel.CurrentStatus.EnergyValue, viewModel.Driver.First)!;
-            viewModel.CarStatusMessage = _statusMessageService.GetCarStatusMessage(viewModel.CurrentStatus.GasValue)!;
+            viewModel.DriverStatusMessage = _statusMessageService.GetDriverStatusMessage(viewModel.CurrentStatus.EnergyValue, viewModel.Driver.First, viewModel.SelectedAction)!;
+            viewModel.CarStatusMessage = _statusMessageService.GetCarStatusMessage(viewModel.CurrentStatus.GasValue, viewModel.SelectedAction)!;
         }
 
         ModelState.Clear();

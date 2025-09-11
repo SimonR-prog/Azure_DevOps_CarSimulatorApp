@@ -7,7 +7,7 @@ public class SimulationViewModel
 
     public bool IsRunning { get; set; } = false;
 
-    public int SelectedAction { get; set; }
+    public string SelectedAction { get; set; } = null!;
 
     public Car Car { get; set; } = null!;
 

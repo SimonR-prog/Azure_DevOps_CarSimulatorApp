@@ -4,26 +4,29 @@ namespace DataLogicLibrary.Services;
 
 public class StatusMessageService : IStatusMessageService
 {
-    public string? GetCurrentActionMessage(int userInput, int gasValue, string driverName)
+    public string GetCurrentActionMessage(string userInput, int gasValue, string driverName)
     {
-        if (userInput != 6 && gasValue == 0)
+        if (userInput != "refuel" && gasValue == 0)
             return "Car has rolled to a stop! Refuel to drive the car!";
 
         return userInput switch
         {
-            1 => "Car turns and drives to the left",
-            2 => "Car turns and drives to the right",
-            3 => "Car drives forward",
-            4 => "Car reverses and drives backwards",
-            5 => $"{driverName} takes a rest",
-            6 => "Car refuels",
-            7 => "Aborted simulation",
+            "left" => "Car turns and drives to the left",
+            "right" => "Car turns and drives to the right",
+            "forward" => "Car drives forward",
+            "reverse" => "Car reverses and drives backwards",
+            "rest" => $"{driverName} takes a rest",
+            "refuel" => "Car refuels",
+            "exit" => "Aborted simulation",
             _ => "Car is stationary."
         };
     }
 
-    public string? GetDriverStatusMessage(int energyValue, string driverName)
+    public string? GetDriverStatusMessage(int energyValue, string driverName, string userInput)
     {
+        if (energyValue > 10 && !string.IsNullOrEmpty(userInput))
+            return $"{driverName} is feeling rested.";
+
         if (energyValue <= 10 && energyValue > 5)
             return $"{driverName} is getting tired, consider taking a rest.";
 
@@ -36,8 +39,11 @@ public class StatusMessageService : IStatusMessageService
         return null;
     }
 
-    public string? GetCarStatusMessage(int gasValue)
+    public string? GetCarStatusMessage(int gasValue, string userInput)
     {
+        if (gasValue > 10 && !string.IsNullOrEmpty(userInput))
+            return "The car has plenty of gas.";
+
         if (gasValue <= 10 && gasValue > 5)
             return "Car is running out of gas, consider refuelling the car.";
 
